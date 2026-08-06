@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Resistividad y Coeficiente de Temperatura — Cap. 27.6-27.7</title>
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js" id="MathJax-script" async></script>
+<style>
+  :root{
+    --blue-vlight:#eaf2fc; --blue-light:#cfe2f8; --blue-med:#8fb8ec; --blue-dark:#1c4e9c; --blue-text:#123a73;
+    --green-bg:#eafaf0; --green-border:#1f7a3d; --green-text:#0f4d24;
+    --amber-bg:#fff7e6; --amber-border:#c98a12; --amber-text:#6b4a05;
+    --red-bg:#fdecec; --red-border:#c0392b; --red-text:#7a2118;
+    --gray-bg:#f7f7f7; --gray-border:#c9c9c9;
+  }
+  *{box-sizing:border-box;}
+  body{
+    font-family:'Segoe UI', Arial, sans-serif; background:#ffffff; color:#111; margin:0; padding:0;
+    line-height:1.5;
+  }
+  .wrap{max-width:880px; margin:0 auto; padding:24px 20px 80px;}
+  .cover{
+    background:var(--blue-dark); color:#fff; border-radius:10px; padding:32px 28px; margin-bottom:28px;
+  }
+  .cover h1{margin:0 0 6px; font-size:1.7em;}
+  .cover .sub{opacity:.9; font-size:1.02em; margin-bottom:14px;}
+  .cover table{width:100%; border-collapse:collapse; margin-top:10px;}
+  .cover td{padding:4px 8px; font-size:.92em;}
+  .cover td.k{opacity:.75; width:40%;}
+  .badge-mode{display:inline-block; background:#fff; color:var(--blue-dark); font-weight:700; padding:4px 12px; border-radius:20px; font-size:.85em; margin-top:8px;}
+
+  h2.section-title{
+    color:var(--blue-dark); border-bottom:3px solid var(--blue-med); padding-bottom:6px; margin-top:40px; font-size:1.3em;
+  }
+  h3.sub-title{color:var(--blue-text); margin-top:26px; font-size:1.08em;}
+
+  .box{border-radius:8px; padding:14px 16px; margin:12px 0;}
+  .box-lee{background:var(--blue-vlight); border-left:4px solid var(--blue-med); font-size:.97em;}
+  .box-blue{background:var(--blue-vlight); border:1px solid var(--blue-light); border-left:4px solid var(--blue-dark);}
+  .box-green{background:var(--green-bg); border:2px solid var(--green-border); color:var(--green-text); font-weight:600;}
+  .box-amber{background:var(--amber-bg); border-left:4px solid var(--amber-border); color:var(--amber-text); font-size:.95em;}
+  .box-red{background:var(--red-bg); border-left:4px solid var(--red-border); color:var(--red-text); font-size:.95em;}
+  .box-gray{background:var(--gray-bg); border-left:4px solid var(--gray-border); color:#444; font-size:.92em;}
+
+  .formula-card{border:1px solid var(--blue-light); border-radius:8px; margin:14px 0; overflow:hidden;}
+  .formula-card .fh{background:var(--blue-dark); color:#fff; padding:10px 14px; font-weight:700;}
+  .formula-card .fb{padding:12px 14px;}
+  .formula-card table{width:100%; border-collapse:collapse; margin-top:8px; font-size:.92em;}
+  .formula-card td{padding:3px 4px; vertical-align:top;}
+
+  .concept-card{border:1px solid var(--blue-light); border-radius:8px; margin:14px 0; padding:14px 16px;}
+  .concept-card .ctitle{color:var(--blue-dark); font-weight:700; margin-bottom:4px;}
+  .concept-card .clabel{font-weight:600; color:#555; font-size:.85em; text-transform:uppercase; letter-spacing:.02em;}
+
+  table.tabla271{width:100%; border-collapse:collapse; margin:14px 0; font-size:.92em;}
+  table.tabla271 th{background:var(--blue-dark); color:#fff; padding:8px; text-align:left;}
+  table.tabla271 td{padding:7px 8px; border-bottom:1px solid #eee;}
+  table.tabla271 tr:nth-child(even) td{background:rgba(28,78,156,.06);}
+
+  .idx-item{display:flex; justify-content:space-between; align-items:center; padding:8px 10px; border-bottom:1px solid #eee; font-size:.93em;}
+  .idx-item a{color:var(--blue-text); text-decoration:none; font-weight:600;}
+  .idx-tags span{margin-left:6px; font-size:.85em;}
+  .tag-maestro{background:var(--blue-dark); color:#fff; padding:2px 8px; border-radius:10px;}
+  .tag-probable{background:var(--blue-light); color:var(--blue-text); padding:2px 8px; border-radius:10px;}
+  .tag-refuerzo{background:var(--gray-bg); color:#666; padding:2px 8px; border-radius:10px;}
+  .tag-desafio{background:var(--amber-border); color:#fff; padding:2px 8px; border-radius:10px;}
+
+  .problem-card{border-radius:10px; margin:22px 0; overflow:hidden; border:1px solid var(--blue-light);}
+  .p-head{padding:12px 16px; color:#fff;}
+  .p-head .ptitle{font-weight:700; font-size:1.05em;}
+  .p-head .pmeta{font-size:.82em; opacity:.9; margin-top:2px;}
+  .diff-1 .p-head{background:linear-gradient(90deg,#bcd7f5,#a9cdf2);}
+  .diff-1 .p-head, .diff-1 .p-head .ptitle{color:#123a73;}
+  .diff-2 .p-head{background:#7fabe6; color:#fff;}
+  .diff-3 .p-head{background:#3d6fbf; color:#fff;}
+  .diff-4 .p-head{background:#c98a12; color:#fff;}
+  .maestro-card{border:3px double var(--blue-dark);}
+  .maestro-card .p-head{background:var(--blue-dark);}
+
+  .p-body{padding:14px 16px 18px; background:#fff;}
+  .enunciado{font-size:.96em; margin-bottom:12px;}
+  .enunciado b{color:var(--blue-text);}
+
+  .toggle-row{display:flex; gap:10px; margin:10px 0 4px; flex-wrap:wrap;}
+  .toggle-btn{
+    flex:1; min-width:160px; background:#fff; border:1.5px solid var(--blue-light); color:var(--blue-text);
+    padding:9px 12px; border-radius:7px; font-size:.9em; font-weight:600; cursor:pointer; transition:.15s;
+  }
+  .toggle-btn:hover{background:var(--blue-vlight);}
+  .toggle-btn.active{background:var(--blue-vlight); border-color:var(--blue-med); color:var(--blue-dark); box-shadow:0 2px 4px rgba(28,78,156,.15);}
+
+  .toggle-panel{max-height:0; overflow:hidden; transition:max-height .25s ease; font-size:.93em;}
+  .toggle-panel.open{max-height:4000px;}
+  .toggle-inner{padding-top:12px;}
+
+  .step{margin:8px 0; padding-left:6px; border-left:4px solid var(--blue-med); padding-left:12px;}
+  .step .num{color:var(--blue-dark); font-weight:700; margin-right:4px;}
+  .calc{font-family:'Cambria Math', serif; margin:4px 0 4px 18px; font-size:.95em;}
+
+  .svg-wrap{text-align:center; margin:14px 0;}
+  .svg-caption{font-size:.82em; color:#666; margin-top:4px;}
+
+  footer{text-align:center; color:#999; font-size:.8em; margin-top:50px;}
+  .cheat-table{width:100%; border-collapse:collapse; font-size:.85em; margin:10px 0;}
+  .cheat-table th{background:var(--blue-dark); color:#fff; padding:6px 8px; text-align:left;}
+  .cheat-table td{padding:6px 8px; border-bottom:1px solid #eee;}
+  .cheat-table tr:nth-child(even) td{background:rgba(28,78,156,.05);}
+  ul{margin:6px 0; padding-left:20px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- PORTADA -->
+  <div class="cover">
+    <h1>Prácticas — Resistividad y Coeficiente de Temperatura</h1>
+    <div class="sub">Capítulo 27.6 – 27.7 (págs. 540–542)</div>
+    <table>
+      <tr><td class="k">Materia</td><td>Física</td></tr>
+      <tr><td class="k">Grado</td><td>12vo grado</td></tr>
+      <tr><td class="k">Tipo de evaluación</td><td>Prueba sumativa</td></tr>
+      <tr><td class="k">Tiempo disponible</td><td>1 semana</td></tr>
+    </table>
+    <span class="badge-mode">🟡 MODO CORTO — cobertura completa, pasos resumidos</span>
+  </div>
+
+  <!-- LEE ESTO PRIMERO -->
+  <div class="box box-lee">
+    <b>📌 LEE ESTO PRIMERO:</b> Este tema tiene solo 2 fórmulas centrales (resistividad y coeficiente de temperatura) que casi siempre aparecen combinadas en el mismo problema de examen: primero calculas \(R\) con \(R=\rho L/A\), luego la ajustas por temperatura con \(\Delta R = \alpha R_0 \Delta t\). El 20% que debes dominar son los problemas #11, #12 y #13 (marcados MAESTRO) — ahí se combinan ambas fórmulas. Usa los toggles de cada problema: primero intenta resolver tú mismo, luego abre <b>Explicación</b> para revisar el razonamiento y <b>Resolución</b> para ver los pasos numéricos.
+  </div>
+
+  <!-- 20% QUE GENERA 80% -->
+  <h2 class="section-title">📊 El 20% que genera el 80% del dominio</h2>
+
+  <h3 class="sub-title">Fórmulas clave (ordenadas por frecuencia de uso)</h3>
+
+  <div class="formula-card">
+    <div class="fh">① \(R = \rho \dfrac{L}{A}\) — Resistencia de un conductor (ec. 27.8)</div>
+    <div class="fb">
+      <b>Cuándo usarla:</b> siempre que conozcas el material (resistividad ρ), la longitud L y el área transversal A, y necesites la resistencia R.
+      <table>
+        <tr><td><b>R</b></td><td>= resistencia (Ω, ohm)</td></tr>
+        <tr><td><b>ρ</b></td><td>= resistividad del material (Ω·m) — Tabla 27.1</td></tr>
+        <tr><td><b>L</b></td><td>= longitud del conductor (m)</td></tr>
+        <tr><td><b>A</b></td><td>= área de sección transversal (m²)</td></tr>
+      </table>
+      <div class="box box-red" style="margin-top:8px;">⚠️ Errores comunes: (1) usar el diámetro en vez de calcular A=πD²/4 primero; (2) olvidar convertir mm² → m² (÷10⁶); (3) confundir L con el diámetro del alambre.</div>
+      <div class="box box-gray">Problema que la domina: #11 (27.17)</div>
+    </div>
+  </div>
+
+  <div class="formula-card">
+    <div class="fh">② \(\rho = \dfrac{RA}{L}\) — Resistividad despejada (ec. 27.9)</div>
+    <div class="fb">
+      <b>Cuándo usarla:</b> cuando te dan R, A y L, y piden identificar el material o su resistividad.
+      <div class="box box-red" style="margin-top:8px;">⚠️ Errores comunes: invertir L y A al despejar; no verificar que las unidades den Ω·m.</div>
+      <div class="box box-gray">Problema que la domina: #4 (27.20)</div>
+    </div>
+  </div>
+
+  <div class="formula-card">
+    <div class="fh">③ \(\Delta R = \alpha R_0 \, \Delta t\) — Cambio de resistencia con la temperatura (ec. 27.10)</div>
+    <div class="fb">
+      <b>Cuándo usarla:</b> cuando la temperatura de un conductor cambia y necesitas su nueva resistencia: \(R = R_0 + \Delta R\).
+      <table>
+        <tr><td><b>ΔR</b></td><td>= cambio de resistencia (Ω)</td></tr>
+        <tr><td><b>α</b></td><td>= coeficiente de temperatura (1/°C) — Tabla 27.1</td></tr>
+        <tr><td><b>R₀</b></td><td>= resistencia inicial, SIEMPRE a 20°C (Ω)</td></tr>
+        <tr><td><b>Δt</b></td><td>= t_final − t_inicial (°C, puede ser negativo)</td></tr>
+      </table>
+      <div class="box box-red" style="margin-top:8px;">⚠️ Errores comunes: (1) usar R final en vez de R₀; (2) ignorar el signo de Δt al enfriar; (3) invertir el orden de la resta en Δt.</div>
+      <div class="box box-gray">Problema que la domina: #12 (27.26)</div>
+    </div>
+  </div>
+
+  <div class="formula-card">
+    <div class="fh">④ \(\alpha = \dfrac{\Delta R}{R_0 \, \Delta t}\) — Coeficiente de temperatura despejado (ec. 27.11)</div>
+    <div class="fb">
+      <b>Cuándo usarla:</b> cuando conoces R a dos temperaturas distintas y te piden encontrar α (identificar el material).
+      <div class="box box-red" style="margin-top:8px;">⚠️ Errores comunes: usar R final en el denominador en vez de R₀; calcular Δt al revés.</div>
+      <div class="box box-gray">Problema que la domina: #5 (27.25)</div>
+    </div>
+  </div>
+
+  <div class="formula-card">
+    <div class="fh">⑤ \(A = \dfrac{\pi D^2}{4}\) — Área transversal desde el diámetro (fórmula de apoyo)</div>
+    <div class="fb">
+      <b>Cuándo usarla:</b> casi siempre — la mayoría de los problemas dan el diámetro, no el área directamente.
+      <div class="box box-red" style="margin-top:8px;">⚠️ Errores comunes: (1) usar D en vez de D² (olvidar elevar al cuadrado); (2) convertir mm→m ANTES de elevar al cuadrado (el error de no hacerlo así multiplica tu resultado por 10⁶).</div>
+      <div class="box box-gray">Problema que la domina: #6 (27.22)</div>
+    </div>
+  </div>
+
+  <h3 class="sub-title">Conceptos clave</h3>
+
+  <div class="concept-card">
+    <div class="ctitle">1. Los 4 factores de la resistencia</div>
+    <div><span class="clabel">Definición:</span> la resistencia de un alambre de sección uniforme depende de: (a) el tipo de material, (b) la longitud, (c) el área de sección transversal y (d) la temperatura.</div>
+    <div><span class="clabel">Analogía:</span> como una manguera de jardín — mientras más larga y angosta, más le cuesta al agua fluir (igual que a la corriente).</div>
+    <div><span class="clabel">Regla clave:</span> \(R \propto L\), \(R \propto 1/A\), R depende del material (ρ) y aumenta con T en los metales.</div>
+    <div><span class="clabel">Problema que lo domina:</span> #11 (27.17)</div>
+    <div class="box box-red" style="margin-top:6px;">⚠️ Error común: pensar que la resistividad ρ cambia según la forma del alambre — NO, ρ es una propiedad pura del material, independiente de L y A.</div>
+  </div>
+
+  <div class="concept-card">
+    <div class="ctitle">2. Proporcionalidad directa e inversa en R = ρL/A</div>
+    <div><span class="clabel">Definición:</span> R crece proporcionalmente con L, pero decrece proporcionalmente con A.</div>
+    <div><span class="clabel">Analogía:</span> un tubo largo y angosto vs. uno corto y ancho para el flujo de agua.</div>
+    <div><span class="clabel">Regla clave:</span> duplicar L duplica R; duplicar el DIÁMETRO cuadruplica el área (porque A∝D²) y por tanto divide R entre 4.</div>
+    <div><span class="clabel">Problema que lo domina:</span> DESAFÍO #14 (27.40)</div>
+    <div class="box box-red" style="margin-top:6px;">⚠️ Error común: creer que duplicar el diámetro solo duplica el área (en realidad la cuadruplica).</div>
+  </div>
+
+  <div class="concept-card">
+    <div class="ctitle">3. El coeficiente α como "huella térmica" del material</div>
+    <div><span class="clabel">Definición:</span> cada material tiene un α característico (Tabla 27.1) que indica cuánto cambia su resistencia por cada grado de cambio de temperatura.</div>
+    <div><span class="clabel">Analogía:</span> es como el "temperamento" de cada metal frente al calor — el nicromo casi no reacciona (α=0.0004), el hierro es muy sensible (α=0.005).</div>
+    <div><span class="clabel">Regla clave:</span> mayor α = material más sensible a los cambios de temperatura.</div>
+    <div><span class="clabel">Problema que lo domina:</span> #12 (27.26)</div>
+    <div class="box box-red" style="margin-top:6px;">⚠️ Error común: confundir α (coeficiente de temperatura) con ρ (resistividad) — son propiedades distintas del mismo material.</div>
+  </div>
+
+  <div class="concept-card">
+    <div class="ctitle">4. El signo de Δt: calentar vs. enfriar</div>
+    <div><span class="clabel">Definición:</span> \(\Delta t = t_{final} - t_{inicial}\) puede ser positivo (se calienta, R aumenta) o negativo (se enfría, R disminuye).</div>
+    <div><span class="clabel">Analogía:</span> como sumar o restar de una cuenta bancaria, según la dirección del cambio.</div>
+    <div><span class="clabel">Regla clave:</span> SIEMPRE resta t_inicial de t_final respetando el signo; si el resultado de Δt es negativo, ΔR también lo será y R disminuye.</div>
+    <div><span class="clabel">Problema que lo domina:</span> #12 (27.26)</div>
+    <div class="box box-red" style="margin-top:6px;">⚠️ Error común: usar siempre valor absoluto de Δt y sumar, ignorando que el alambre se está enfriando.</div>
+  </div>
+
+  <!-- DIAGRAMA TECNICO -->
+  <h2 class="section-title">📐 Figura 27.7 — Los 4 factores, en un diagrama</h2>
+  <div class="svg-wrap">
+    <svg viewBox="0 0 520 200" width="100%" style="max-width:480px;">
+      <!-- cylinder body -->
+      <rect x="90" y="60" width="330" height="80" fill="#eaf2fc" stroke="#1c4e9c" stroke-width="2"/>
+      <ellipse cx="90" cy="100" rx="16" ry="40" fill="#cfe2f8" stroke="#1c4e9c" stroke-width="2"/>
+      <ellipse cx="420" cy="100" rx="16" ry="40" fill="#dce9fa" stroke="#1c4e9c" stroke-width="2"/>
+      <!-- length bracket -->
+      <line x1="90" y1="30" x2="420" y2="30" stroke="#123a73" stroke-width="1.5"/>
+      <line x1="90" y1="24" x2="90" y2="36" stroke="#123a73" stroke-width="1.5"/>
+      <line x1="420" y1="24" x2="420" y2="36" stroke="#123a73" stroke-width="1.5"/>
+      <text x="255" y="20" text-anchor="middle" font-size="16" fill="#123a73" font-weight="700">L</text>
+      <!-- A label with leader -->
+      <line x1="90" y1="100" x2="55" y2="100" stroke="#123a73" stroke-width="1.5"/>
+      <text x="40" y="105" text-anchor="middle" font-size="16" fill="#123a73" font-weight="700">A</text>
+      <!-- material label -->
+      <text x="255" y="105" text-anchor="middle" font-size="14" fill="#1c4e9c" font-style="italic">Material · Temperatura (T)</text>
+      <!-- diameter tick on left ellipse -->
+      <line x1="90" y1="60" x2="90" y2="140" stroke="#1c4e9c" stroke-width="1" stroke-dasharray="3,3"/>
+    </svg>
+    <div class="svg-caption">Figura 27.7 (SVG técnico, proporciones fieles al original) — la resistencia de un alambre depende de su longitud L, su área transversal A, el material y la temperatura T.</div>
+  </div>
+
+  <h3 class="sub-title">Tabla 27.1 — Resistividades y coeficientes de temperatura a 20°C</h3>
+  <table class="tabla271">
+    <tr><th>Material</th><th>Resistividad ρ (Ω·m)</th><th>Coef. de temperatura α (1/°C)</th></tr>
+    <tr><td>Aluminio</td><td>2.8 × 10⁻⁸</td><td>3.9 × 10⁻³</td></tr>
+    <tr><td>Constantán</td><td>49 × 10⁻⁸</td><td>—</td></tr>
+    <tr><td>Cobre</td><td>1.72 × 10⁻⁸</td><td>3.9 × 10⁻³</td></tr>
+    <tr><td>Hierro</td><td>9.5 × 10⁻⁸</td><td>5.0 × 10⁻³</td></tr>
+    <tr><td>Nicromo</td><td>100 × 10⁻⁸</td><td>0.4 × 10⁻³</td></tr>
+    <tr><td>Oro</td><td>2.4 × 10⁻⁸</td><td>3.4 × 10⁻³</td></tr>
+    <tr><td>Plomo</td><td>10 × 10⁻⁸</td><td>3.9 × 10⁻³</td></tr>
+    <tr><td>Plata</td><td>1.6 × 10⁻⁸</td><td>3.8 × 10⁻³</td></tr>
+    <tr><td>Tungsteno</td><td>5.5 × 10⁻⁸</td><td>4.5 × 10⁻³</td></tr>
+  </table>
+
+  <!-- INDICE -->
+  <h2 class="section-title">📑 Índice con didactismo</h2>
+  <div>
+    <div class="idx-item"><a href="#p1">#1 (27.18) Resistencia directa — cobre</a><div class="idx-tags"><span class="tag-refuerzo">⭐ REFUERZO</span></div></div>
+    <div class="idx-item"><a href="#p2">#2 (27.24) Resistencia a nueva temperatura — directo</a><div class="idx-tags"><span class="tag-refuerzo">⭐ REFUERZO</span></div></div>
+    <div class="idx-item"><a href="#p3">#3 (27.19) Resistencia desde diámetro — tungsteno</a><div class="idx-tags"><span class="tag-refuerzo">⭐⭐ REFUERZO</span></div></div>
+    <div class="idx-item"><a href="#p4">#4 (27.20) Hallar la resistividad (inversa)</a><div class="idx-tags"><span class="tag-refuerzo">⭐⭐ REFUERZO</span></div></div>
+    <div class="idx-item"><a href="#p5">#5 (27.25) Hallar α (inversa)</a><div class="idx-tags"><span class="tag-refuerzo">⭐⭐ REFUERZO</span></div></div>
+    <div class="idx-item"><a href="#p6">#6 (27.22) Hallar el diámetro (inversa)</a><div class="idx-tags"><span class="tag-refuerzo">⭐⭐⭐ REFUERZO</span></div></div>
+    <div class="idx-item"><a href="#p7">#7 (27.23) Resistividad + potencia disipada</a><div class="idx-tags"><span class="tag-refuerzo">⭐⭐⭐ REFUERZO</span></div></div>
+    <div class="idx-item"><a href="#p8">#8 (27.42) Dos materiales, misma R (temp. de equilibrio)</a><div class="idx-tags"><span class="tag-refuerzo">⭐⭐⭐ REFUERZO</span></div></div>
+    <div class="idx-item"><a href="#p9">#9 (27.21) Conversión de unidades (pies + pulgadas)</a><div class="idx-tags"><span class="tag-probable">⭐⭐⭐ 🎯 PROBABLE</span></div></div>
+    <div class="idx-item"><a href="#p10">#10 (27.27) Aumento porcentual de R → temperatura</a><div class="idx-tags"><span class="tag-probable">⭐⭐⭐ 🎯 PROBABLE</span></div></div>
+    <div class="idx-item"><a href="#p11">#11 (27.17) Comparar 2 materiales, despejar L</a><div class="idx-tags"><span class="tag-maestro">⭐⭐⭐ 🎯 MAESTRO</span></div></div>
+    <div class="idx-item"><a href="#p12">#12 (27.26) Calentar Y enfriar (signo de Δt)</a><div class="idx-tags"><span class="tag-maestro">⭐⭐⭐ 🎯 MAESTRO</span></div></div>
+    <div class="idx-item"><a href="#p13">#13 (27.32) Resistividad + temperatura combinadas</a><div class="idx-tags"><span class="tag-maestro">⭐⭐⭐ 🎯 MAESTRO</span></div></div>
+    <div class="idx-item"><a href="#p14">DESAFÍO (27.40) Los 4 factores y la potencia</a><div class="idx-tags"><span class="tag-desafio">⭐⭐⭐⭐ EXTRA</span></div></div>
+  </div>
+
+  <div class="box box-gray" style="margin-top:14px;">
+    <b>Nota de adaptaciones:</b> la Figura 27.7 se recreó como diagrama SVG técnico con las mismas proporciones y etiquetas (L, A, material/temperatura) del libro. Se omitieron los problemas 27.34 y 27.36 por ser prácticamente duplicados de patrones ya cubiertos (27.34 repite el patrón del Ejemplo 27.4 del libro; 27.36 repite el razonamiento comparativo del Problema #11). No se incluyó la sección 27.8 (Superconductividad) porque no entra en esta prueba.
+  </div>
+
+  <!-- TIPS -->
+  <h2 class="section-title">💡 Tips y estrategias generales</h2>
+  <div class="box box-amber">💡 <b>Tip 1:</b> Convierte TODAS las unidades a SI antes de calcular (mm→m, mm²→m², in→m, ft→m). Es el error #1 en este tema.</div>
+  <div class="box box-amber">💡 <b>Tip 2:</b> Si te dan diámetro, calcula primero \(A=\pi D^2/4\) — nunca metas el diámetro directo en \(R=\rho L/A\).</div>
+  <div class="box box-amber">💡 <b>Tip 3:</b> En problemas de temperatura, identifica primero si se calienta o se enfría — eso define el signo de Δt.</div>
+  <div class="box box-amber">💡 <b>Tip 4:</b> R₀ es SIEMPRE la resistencia a 20°C (temperatura de referencia de la Tabla 27.1), nunca la resistencia final.</div>
+  <div class="box box-amber">💡 <b>Tip 5:</b> Si el problema combina resistividad y temperatura: primero \(R_0=\rho L/A\), luego ajusta con \(\Delta R = \alpha R_0 \Delta t\).</div>
+
+  <!-- PROBLEMAS -->
+  <h2 class="section-title">📝 Problemas resueltos</h2>
+
+  <!-- P1 -->
+  <div class="problem-card diff-1" id="p1">
+    <div class="p-head"><div class="ptitle">Problema #1 [⭐] — Resistencia directa (cobre)</div><div class="pmeta">Libro #27.18 · Sección 27.6</div></div>
+    <div class="p-body">
+      <div class="enunciado">📋 Un trozo de alambre de cobre (ρ=1.78×10⁻⁸ Ω·m) de 3.0 m tiene una sección transversal de 4 mm² a 20°C. ¿Cuál es la resistencia eléctrica de ese alambre?</div>
+      <div class="toggle-row">
+        <button class="toggle-btn" onclick="toggleAcc('exp1','res1',this)">💡 Ver Explicación</button>
+        <button class="toggle-btn" onclick="toggleAcc('res1','exp1',this)">⚙️ Ver Resolución paso a paso</button>
+      </div>
+      <div id="exp1" class="toggle-panel"><div class="toggle-inner">
+        <ul>
+          <li><b>Datos:</b> ρ=1.78×10⁻⁸ Ω·m, L=3.0 m, A=4 mm²</li>
+          <li><b>Busco:</b> R</li>
+          <li><b>Fórmula:</b> \(R=\rho L/A\) — aplicación directa, sin vectores</li>
+        </ul>
+        <div class="box box-amber">💡 Es un problema base: solo aplica la fórmula 27.8 con conversión de unidades.</div>
+      </div></div>
+      <div id="res1" class="toggle-panel"><div class="toggle-inner">
+        <div class="step"><span class="num">①</span>Convierte el área: A = 4 mm² = 4×10⁻⁶ m²</div>
+        <div class="step"><span class="num">②</span>Aplica R=ρL/A
+          <div class="calc">\(R = \dfrac{(1.78\times10^{-8}\,\Omega\cdot m)(3.0\,m)}{4\times10^{-6}\,m^2}\)</div>
+        </div>
+        <div class="box box-green">✅ R ≈ 0.0134 Ω (13.4 mΩ)</div>
+        <div class="box box-amber">💡 Un alambre corto y grueso tiene resistencia muy baja — tiene sentido físico.</div>
+      </div></div>
+    </div>
+  </div>
+
+  <!-- P2 -->
+  <div class="problem-card diff-1" id="p2">
+    <div class="p-head"><div class="ptitle">Problema #2 [⭐] — Resistencia a nueva temperatura</div><div class="pmeta">Libro #27.24 · Sección 27.7</div></div>
+    <div class="p-body">
+      <div class="enunciado">📋 Un alambre de cierta longitud (α=0.0065/°C) tiene una resistencia de 4.00 Ω a 20°C. ¿Cuál es su resistencia a 80°C?</div>
+      <div class="toggle-row">
+        <button class="toggle-btn" onclick="toggleAcc('exp2','res2',this)">💡 Ver Explicación</button>
+        <button class="toggle-btn" onclick="toggleAcc('res2','exp2',this)">⚙️ Ver Resolución paso a paso</button>
+      </div>
+      <div id="exp2" class="toggle-panel"><div class="toggle-inner">
+        <ul>
+          <li><b>Datos:</b> α=0.0065/°C, R₀=4.00 Ω a 20°C, t_final=80°C</li>
+          <li><b>Busco:</b> R a 80°C</li>
+          <li><b>Fórmula:</b> \(\Delta R = \alpha R_0 \Delta t\), luego \(R=R_0+\Delta R\)</li>
+        </ul>
+      </div></div>
+      <div id="res2" class="toggle-panel"><div class="toggle-inner">
+        <div class="step"><span class="num">①</span>Δt = 80 − 20 = 60°C</div>
+        <div class="step"><span class="num">②</span>ΔR = αR₀Δt
+          <div class="calc">\(\Delta R = (0.0065/°C)(4.00\,\Omega)(60°C) = 1.56\,\Omega\)</div>
+        </div>
+        <div class="step"><span class="num">③</span>R = R₀ + ΔR = 4.00 + 1.56</div>
+        <div class="box box-green">✅ R = 5.56 Ω a 80°C</div>
+      </div></div>
+    </div>
+  </div>
+
+  <!-- P3 -->
+  <div class="problem-card diff-2" id="p3">
+    <div class="p-head"><div class="ptitle">Problema #3 [⭐⭐] — Resistencia desde diámetro (tungsteno)</div><div class="pmeta">Libro #27.19 · Sección 27.6</div></div>
+    <div class="p-body">
+      <div class="enunciado">📋 Halle la resistencia de 40 m de alambre de tungsteno cuyo diámetro es de 0.8 mm a 20°C. (ρ=5.5×10⁻⁸ Ω·m)</div>
+      <div class="toggle-row">
+        <button class="toggle-btn" onclick="toggleAcc('exp3','res3',this)">💡 Ver Explicación</button>
+        <button class="toggle-btn" onclick="toggleAcc('res3','exp3',this)">⚙️ Ver Resolución paso a paso</button>
+      </div>
+      <div id="exp3" class="toggle-panel"><div class="toggle-inner">
+        <ul>
+          <li><b>Datos:</b> L=40 m, D=0.8 mm, ρ=5.5×10⁻⁸ Ω·m</li>
+          <li><b>Busco:</b> R</li>
+          <li><b>Fórmulas:</b> \(A=\pi D^2/4\), luego \(R=\rho L/A\)</li>
+        </ul>
+      </div></div>
+      <div id="res3" class="toggle-panel"><div class="toggle-inner">
+        <div class="step"><span class="num">①</span>D = 0.8 mm = 8×10⁻⁴ m</div>
+        <div class="step"><span class="num">②</span>A = πD²/4
+          <div class="calc">\(A = \dfrac{\pi(8\times10^{-4}\,m)^2}{4} = 5.03\times10^{-7}\,m^2\)</div>
+        </div>
+        <div class="step"><span class="num">③</span>R = ρL/A
+          <div class="calc">\(R = \dfrac{(5.5\times10^{-8})(40)}{5.03\times10^{-7}}\)</div>
+        </div>
+        <div class="box box-green">✅ R ≈ 4.37 Ω</div>
+        <div class="box box-red">⚠️ Error típico: usar D directamente en vez de calcular A=πD²/4 primero.</div>
+      </div></div>
+    </div>
+  </div>
+
+  <!-- P4 -->
+  <div class="problem-card diff-2" id="p4">
+    <div class="p-head"><div class="ptitle">Problema #4 [⭐⭐] — Hallar la resistividad (inversa)</div><div class="pmeta">Libro #27.20 · Sección 27.6</div></div>
+    <div class="p-body">
+      <div class="enunciado">📋 Un alambre tiene 3 mm de diámetro y 150 m de longitud. Su resistencia es de 3.00 Ω a 20°C. ¿Cuál es su resistividad?</div>
+      <div class="toggle-row">
+        <button class="toggle-btn" onclick="toggleAcc('exp4','res4',this)">💡 Ver Explicación</button>
+        <button class="toggle-btn" onclick="toggleAcc('res4','exp4',this)">⚙️ Ver Resolución paso a paso</button>
+      </div>
+      <div id="exp4" class="toggle-panel"><div class="toggle-inner">
+        <ul>
+          <li><b>Datos:</b> D=3 mm, L=150 m, R=3.00 Ω</li>
+          <li><b>Busco:</b> ρ</li>
+          <li><b>Fórmula:</b> despeja de R=ρL/A → \(\rho = RA/L\) — usa la fórmula ② de las fichas</li>
+        </ul>
+      </div></div>
+      <div id="res4" class="toggle-panel"><div class="toggle-inner">
+        <div class="step"><span class="num">①</span>A = πD²/4 = π(3×10⁻³)²/4 = 7.07×10⁻⁶ m²</div>
+        <div class="step"><span class="num">②</span>ρ = RA/L
+          <div class="calc">\(\rho = \dfrac{(3.00\,\Omega)(7.07\times10^{-6}\,m^2)}{150\,m}\)</div>
+        </div>
+        <div class="box box-green">✅ ρ ≈ 1.41 × 10⁻⁷ Ω·m</div>
+        <div class="box box-gray">🔄 Verificación dimensional: (Ω)(m²)/m = Ω·m ✓</div>
+      </div></div>
+    </div>
+  </div>
+
+  <!-- P5 -->
+  <div class="problem-card diff-2" id="p5">
+    <div class="p-head"><div class="ptitle">Problema #5 [⭐⭐] — Hallar α (inversa)</div><div class="pmeta">Libro #27.25 · Sección 27.7</div></div>
+    <div class="p-body">
+      <div class="enunciado">📋 Si la resistencia de un conductor es 100 Ω a 20°C y 116 Ω a 60°C, ¿cuál es el coeficiente de temperatura de su resistividad?</div>
+      <div class="toggle-row">
+        <button class="toggle-btn" onclick="toggleAcc('exp5','res5',this)">💡 Ver Explicación</button>
+        <button class="toggle-btn" onclick="toggleAcc('res5','exp5',this)">⚙️ Ver Resolución paso a paso</button>
+      </div>
+      <div id="exp5" class="toggle-panel"><div class="toggle-inner">
+        <ul>
+          <li><b>Datos:</b> R₀=100 Ω a 20°C, R=116 Ω a 60°C</li>
+          <li><b>Busco:</b> α</li>
+          <li><b>Fórmula:</b> \(\alpha = \Delta R/(R_0 \Delta t)\)</li>
+        </ul>
+      </div></div>
+      <div id="res5" class="toggle-panel"><div class="toggle-inner">
+        <div class="step"><span class="num">①</span>ΔR = 116 − 100 = 16 Ω; Δt = 60 − 20 = 40°C</div>
+        <div class="step"><span class="num">②</span>α = ΔR/(R₀Δt)
+          <div class="calc">\(\alpha = \dfrac{16\,\Omega}{(100\,\Omega)(40°C)}\)</div>
+        </div>
+        <div class="box box-green">✅ α = 4.00 × 10⁻³ /°C</div>
+      </div></div>
+    </div>
+  </div>
+
+  <!-- P6 -->
+  <div class="problem-card diff-3" id="p6">
+    <div class="p-head"><div class="ptitle">Problema #6 [⭐⭐⭐] — Hallar el diámetro (inversa)</div><div class="pmeta">Libro #27.22 · Sección 27.6</div></div>
+    <div class="p-body">
+      <div class="enunciado">📋 Un alambre de nicromo tiene una longitud de 40 m a 20°C. ¿Cuál es su diámetro si la resistencia total es de 5 Ω? (ρ=100×10⁻⁸ Ω·m)</div>
+      <div class="toggle-row">
+        <button class="toggle-btn" onclick="toggleAcc('exp6','res6',this)">💡 Ver Explicación</button>
+        <button class="toggle-btn" onclick="toggleAcc('res6','exp6',this)">⚙️ Ver Resolución paso a paso</button>
+      </div>
+      <div id="exp6" class="toggle-panel"><div class="toggle-inner">
+        <ul>
+          <li><b>Datos:</b> L=40 m, R=5 Ω, ρ=100×10⁻⁸ Ω·m</li>
+          <li><b>Busco:</b> D (diámetro)</li>
+          <li><b>Estrategia:</b> despeja A de R=ρL/A, luego despeja D de A=πD²/4 (raíz cuadrada) — dos despejes encadenados</li>
+        </ul>
+      </div></div>
+      <div id="res6" class="toggle-panel"><div class="toggle-inner">
+        <div class="step"><span class="num">①</span>A = ρL/R = (100×10⁻⁸)(40)/5 = 8×10⁻⁶ m²</div>
+        <div class="step"><span class="num">②</span>Despeja D de A=πD²/4:
+          <div class="calc">\(D = \sqrt{\dfrac{4A}{\pi}} = \sqrt{\dfrac{4(8\times10^{-6})}{\pi}}\)</div>
+        </div>
+        <div class="box box-green">✅ D ≈ 3.19 × 10⁻³ m (3.19 mm)</div>
+        <div class="box box-red">⚠️ Error típico: olvidar la raíz cuadrada al despejar D, o confundir diámetro con radio.</div>
+      </div></div>
+    </div>
+  </div>
+
+  <!-- P7 -->
+  <div class="problem-card diff-3" id="p7">
+    <div class="p-head"><div class="ptitle">Problema #7 [⭐⭐⭐] — Resistividad + potencia disipada</div><div class="pmeta">Libro #27.23 · Secciones 27.5 + 27.6</div></div>
+    <div class="p-body">
+      <div class="enunciado">📋 Una fuente de 115 V de fem está conectada a un elemento calefactor de alambre de nicromo (ρ=100×10⁻⁸ Ω·m) de 1.20 mm² de sección transversal. ¿Cuál debe ser la longitud del alambre para que la potencia disipada sea de 800 W?</div>
+      <div class="toggle-row">
+        <button class="toggle-btn" onclick="toggleAcc('exp7','res7',this)">💡 Ver Explicación</button>
+        <button class="toggle-btn" onclick="toggleAcc('res7','exp7',this)">⚙️ Ver Resolución paso a paso</button>
+      </div>
+      <div id="exp7" class="toggle-panel"><div class="toggle-inner">
+        <ul>
+          <li><b>Datos:</b> V=115 V, A=1.20 mm², P=800 W, ρ=100×10⁻⁸ Ω·m</li>
+          <li><b>Busco:</b> L</li>
+          <li><b>Concepto:</b> combina dos capítulos — primero halla R con \(P=V^2/R\) (potencia, cap. 27.5), luego despeja L de \(R=\rho L/A\) (resistividad, cap. 27.6)</li>
+        </ul>
+      </div></div>
+      <div id="res7" class="toggle-panel"><div class="toggle-inner">
+        <div class="step"><span class="num">①</span>Halla R con P=V²/R → R=V²/P
+          <div class="calc">\(R = \dfrac{(115\,V)^2}{800\,W} = 16.53\,\Omega\)</div>
+        </div>
+        <div class="step"><span class="num">②</span>Despeja L de R=ρL/A → L=RA/ρ
+          <div class="calc">\(L = \dfrac{(16.53\,\Omega)(1.20\times10^{-6}\,m^2)}{100\times10^{-8}\,\Omega\cdot m}\)</div>
+        </div>
+        <div class="box box-green">✅ L ≈ 19.84 m</div>
+        <div class="box box-amber">💡 Cuando un problema mezcla potencia y resistividad, resuélvelo en 2 etapas: primero encuentra R con lo que ya conoces (V, P, I), luego usa R para hallar L, A o ρ.</div>
+      </div></div>
+    </div>
+  </div>
+
+  <!-- P8 -->
+  <div class="problem-card diff-3" id="p8">
+    <div class="p-head"><div class="ptitle">Problema #8 [⭐⭐⭐] — Dos materiales, misma R (temperatura de equilibrio)</div><div class="pmeta">Libro #27.42 · Sección 27.7</div></div>
+    <div class="p-body">
+      <div class="enunciado">📋 Un alambre de hierro (α=0.0065/°C) tiene una resistencia de 6.00 Ω a 20°C y un alambre de cobre (α=0.0043/°C) tiene una resistencia de 5.40 Ω a 20°C. ¿A qué temperatura tendrán los dos alambres la misma resistencia?</div>
+      <div class="toggle-row">
+        <button class="toggle-btn" onclick="toggleAcc('exp8','res8',this)">💡 Ver Explicación</button>
+        <button class="toggle-btn" onclick="toggleAcc('res8','exp8',this)">⚙️ Ver Resolución paso a paso</button>
+      </div>
+      <div id="exp8" class="toggle-panel"><div class="toggle-inner">
+        <ul>
+          <li><b>Datos:</b> hierro R₀=6.00 Ω, α=0.0065/°C; cobre R₀=5.40 Ω, α=0.0043/°C</li>
+          <li><b>Busco:</b> temperatura t donde R_hierro(t)=R_cobre(t)</li>
+          <li><b>Estrategia:</b> escribe R(t)=R₀+αR₀(t−20) para cada material e iguala ambas expresiones</li>
+        </ul>
+      </div></div>
+      <div id="res8" class="toggle-panel"><div class="toggle-inner">
+        <div class="step"><span class="num">①</span>Iguala: 6.00+0.0065(6.00)(t−20) = 5.40+0.0043(5.40)(t−20)</div>
+        <div class="step"><span class="num">②</span>Simplifica: 6.00+0.039(t−20) = 5.40+0.02322(t−20)</div>
+        <div class="step"><span class="num">③</span>Agrupa: 0.60 = −0.01578(t−20)
+          <div class="calc">\(t-20 = \dfrac{0.60}{-0.01578} = -38.0\)</div>
+        </div>
+        <div class="box box-green">✅ t ≈ −18.0°C</div>
+        <div class="box box-amber">💡 Un resultado negativo tiene sentido: como el hierro es más sensible a la temperatura (α mayor), necesita enfriarse bastante para que su resistencia "alcance por abajo" a la del cobre.</div>
+      </div></div>
+    </div>
+  </div>
+
+  <!-- P9 -->
+  <div class="problem-card diff-3" id="p9">
+    <div class="p-head"><div class="ptitle">Problema #9 [⭐⭐⭐] 🎯 PROBABLE DE EXAMEN — Conversión de unidades</div><div class="pmeta">Libro #27.21 · Sección 27.6</div></div>
+    <div class="p-body">
+      <div class="enunciado">📋 ¿Cuál es la resistencia de 200 pies (ft) de alambre de hierro (ρ=9.5×10⁻⁸ Ω·m) con un diámetro de 0.002 pulgadas (in) a 20°C?</div>
+      <div class="toggle-row">
+        <button class="toggle-btn" onclick="toggleAcc('exp9','res9',this)">💡 Ver Explicación</button>
+        <button class="toggle-btn" onclick="toggleAcc('res9','exp9',this)">⚙️ Ver Resolución paso a paso</button>
+      </div>
+      <div id="exp9" class="toggle-panel"><div class="toggle-inner">
+        <ul>
+          <li><b>Datos:</b> L=200 ft (¡pies, no metros!), D=0.002 in (¡pulgadas!), ρ=9.5×10⁻⁸ Ω·m</li>
+          <li><b>Busco:</b> R</li>
+          <li><b>¿Por qué es probable en examen?</b> Este es EL problema clásico de "trampa de unidades" — mezcla pies y pulgadas, dos conversiones distintas en el mismo enunciado.</li>
+          <li><b>Fórmula:</b> convierte todo a SI primero, luego R=ρL/A</li>
+        </ul>
+      </div></div>
+      <div id="res9" class="toggle-panel"><div class="toggle-inner">
+        <div class="step"><span class="num">①</span>Convierte L: 200 ft × 0.3048 m/ft = 60.96 m</div>
+        <div class="step"><span class="num">②</span>Convierte D: 0.002 in × 0.0254 m/in = 5.08×10⁻⁵ m</div>
+        <div class="step"><span class="num">③</span>A = πD²/4 = π(5.08×10⁻⁵)²/4 = 2.03×10⁻⁹ m²</div>
+        <div class="step"><span class="num">④</span>R = ρL/A
+          <div class="calc">\(R = \dfrac{(9.5\times10^{-8})(60.96)}{2.03\times10^{-9}}\)</div>
+        </div>
+        <div class="box box-green">✅ R ≈ 2857 Ω</div>
+        <div class="box box-red">⚠️ Error típico: aplicar la fórmula directo con "200" y "0.002" sin convertir — obtendrías un valor completamente distinto y sin sentido físico.</div>
+      </div></div>
+    </div>
+  </div>
+
+  <!-- P10 -->
+  <div class="problem-card diff-3" id="p10">
+    <div class="p-head"><div class="ptitle">Problema #10 [⭐⭐⭐] 🎯 PROBABLE DE EXAMEN — Aumento porcentual de R</div><div class="pmeta">Libro #27.27 · Sección 27.7</div></div>
+    <div class="p-body">
+      <div class="enunciado">📋 Los devanados de cobre de un motor sufren un incremento de 20% en su resistencia respecto a su valor de 20°C. ¿Cuál es la temperatura de operación? (α=0.0043/°C)</div>
+      <div class="toggle-row">
+        <button class="toggle-btn" onclick="toggleAcc('exp10','res10',this)">💡 Ver Explicación</button>
+        <button class="toggle-btn" onclick="toggleAcc('res10','exp10',this)">⚙️ Ver Resolución paso a paso</button>
+      </div>
+      <div id="exp10" class="toggle-panel"><div class="toggle-inner">
+        <ul>
+          <li><b>Datos:</b> ΔR = 20% de R₀ = 0.20R₀, α=0.0043/°C, t_inicial=20°C</li>
+          <li><b>Busco:</b> temperatura final</li>
+          <li><b>Clave conceptual:</b> "20% de aumento" significa ΔR=0.20R₀ — el R₀ se cancela al despejar Δt, por eso NO necesitas saber el valor de R₀</li>
+        </ul>
+      </div></div>
+      <div id="res10" class="toggle-panel"><div class="toggle-inner">
+        <div class="step"><span class="num">①</span>ΔR = αR₀Δt → 0.20R₀ = αR₀Δt → los R₀ se cancelan</div>
+        <div class="step"><span class="num">②</span>Δt = 0.20/α
+          <div class="calc">\(\Delta t = \dfrac{0.20}{0.0043/°C} = 46.5°C\)</div>
+        </div>
+        <div class="step"><span class="num">③</span>t = 20 + 46.5</div>
+        <div class="box box-green">✅ t ≈ 66.5°C</div>
+        <div class="box box-gray">🔄 Método alternativo: si prefieres, asume R₀=100 Ω (número redondo), calcula ΔR=20 Ω y resuelve igual — el resultado de Δt es el mismo.</div>
+      </div></div>
+    </div>
+  </div>
+
+  <!-- P11 MAESTRO -->
+  <div class="problem-card diff-3 maestro-card" id="p11">
+    <div class="p-head"><div class="ptitle">Problema #11 [⭐⭐⭐] 🎯 MAESTRO — Comparar 2 materiales, despejar L</div><div class="pmeta">Libro #27.17 · Sección 27.6</div></div>
+    <div class="p-body">
+      <div class="enunciado">📋 ¿Qué longitud de alambre de cobre (ρ=1.78×10⁻⁸ Ω·m) de 1.2 mm de diámetro se necesita para fabricar un resistor de 20 Ω a 20°C? ¿Qué longitud de alambre de nicromo se requiere? (ρ=100×10⁻⁸ Ω·m)</div>
+      <div class="toggle-row">
+        <button class="toggle-btn" onclick="toggleAcc('exp11','res11',this)">💡 Ver Explicación</button>
+        <button class="toggle-btn" onclick="toggleAcc('res11','exp11',this)">⚙️ Ver Resolución paso a paso</button>
+      </div>
+      <div id="exp11" class="toggle-panel"><div class="toggle-inner">
+        <ul>
+          <li><b>Datos:</b> R=20 Ω, D=1.2 mm (igual para ambos alambres), ρ_cobre=1.78×10⁻⁸, ρ_nicromo=100×10⁻⁸ Ω·m</li>
+          <li><b>Busco:</b> L para cada material</li>
+          <li><b>Concepto:</b> mismo diámetro y misma R deseada, pero materiales distintos → despeja L=RA/ρ y repite con cada ρ</li>
+          <li><b>¿Por qué domina el tema?</b> Toca los 4 factores de la resistencia a la vez: mantiene A y R fijos, y muestra cómo el MATERIAL (ρ) determina cuánta longitud necesitas — resume el concepto central de la sección 27.6 en un solo problema.</li>
+        </ul>
+      </div></div>
+      <div id="res11" class="toggle-panel"><div class="toggle-inner">
+        <div class="step"><span class="num">①</span>A = πD²/4 = π(1.2×10⁻³)²/4 = 1.131×10⁻⁶ m²</div>
+        <div class="step"><span class="num">②</span>Despeja L de R=ρL/A → L=RA/ρ</div>
+        <div class="step"><span class="num">③</span>Cobre:
+          <div class="calc">\(L_{Cu} = \dfrac{(20)(1.131\times10^{-6})}{1.78\times10^{-8}} \approx 1270\,m\)</div>
+        </div>
+        <div class="step"><span class="num">④</span>Nicromo:
+          <div class="calc">\(L_{Ni} = \dfrac{(20)(1.131\times10^{-6})}{100\times10^{-8}} \approx 22.6\,m\)</div>
+        </div>
+        <div class="box box-green">✅ L_cobre ≈ 1270 m &nbsp;|&nbsp; L_nicromo ≈ 22.6 m</div>
+        <div class="box box-gray">🔄 Verificación de sentido físico: el nicromo tiene una resistividad ~56 veces mayor que el cobre, por eso necesita ~56 veces MENOS longitud para dar la misma resistencia (1270/22.6 ≈ 56).</div>
+        <div class="box box-red">⚠️ Error típico: olvidar que A es la MISMA en ambos casos (mismo diámetro) — solo cambia ρ.</div>
+      </div></div>
+    </div>
+  </div>
+
+  <!-- P12 MAESTRO -->
+  <div class="problem-card diff-3 maestro-card" id="p12">
+    <div class="p-head"><div class="ptitle">Problema #12 [⭐⭐⭐] 🎯 MAESTRO — Calentar Y enfriar (signo de Δt)</div><div class="pmeta">Libro #27.26 · Sección 27.7</div></div>
+    <div class="p-body">
+      <div class="enunciado">📋 Un trozo de alambre de cobre (α=0.0043/°C) tiene una resistencia de 8 Ω a 20°C. ¿Cuál será su resistencia a 90°C? ¿Y a −30°C?</div>
+      <div class="toggle-row">
+        <button class="toggle-btn" onclick="toggleAcc('exp12','res12',this)">💡 Ver Explicación</button>
+        <button class="toggle-btn" onclick="toggleAcc('res12','exp12',this)">⚙️ Ver Resolución paso a paso</button>
+      </div>
+      <div id="exp12" class="toggle-panel"><div class="toggle-inner">
+        <ul>
+          <li><b>Datos:</b> R₀=8 Ω a 20°C, α=0.0043/°C</li>
+          <li><b>Busco:</b> R a 90°C (calentamiento) Y R a −30°C (enfriamiento)</li>
+          <li><b>¿Por qué domina el tema?</b> Es el ÚNICO problema del set que te obliga a manejar Δt positivo y negativo en la misma pregunta — si dominas este, entiendes el concepto de signo al 100%.</li>
+        </ul>
+      </div></div>
+      <div id="res12" class="toggle-panel"><div class="toggle-inner">
+        <b>Caso 1 — calentamiento a 90°C:</b>
+        <div class="step"><span class="num">①</span>Δt = 90−20 = 70°C (positivo)</div>
+        <div class="step"><span class="num">②</span>ΔR = (0.0043)(8)(70) = 2.408 Ω</div>
+        <div class="box box-green">✅ R = 8 + 2.408 = 10.41 Ω</div>
+        <b>Caso 2 — enfriamiento a −30°C:</b>
+        <div class="step"><span class="num">③</span>Δt = −30−20 = −50°C (negativo)</div>
+        <div class="step"><span class="num">④</span>ΔR = (0.0043)(8)(−50) = −1.72 Ω</div>
+        <div class="box box-green">✅ R = 8 − 1.72 = 6.28 Ω</div>
+        <div class="box box-red">⚠️ Error típico: al enfriar, sumar el valor absoluto de ΔR en vez de restarlo (te daría 9.72 Ω, incorrecto).</div>
+      </div></div>
+    </div>
+  </div>
+
+  <!-- P13 MAESTRO -->
+  <div class="problem-card diff-3 maestro-card" id="p13">
+    <div class="p-head"><div class="ptitle">Problema #13 [⭐⭐⭐] 🎯 MAESTRO — Resistividad + temperatura combinadas</div><div class="pmeta">Libro #27.32 · Secciones 27.6 + 27.7</div></div>
+    <div class="p-body">
+      <div class="enunciado">📋 Un alambre tiene una resistividad de 2×10⁻⁸ Ω·m a 20°C. Si su longitud es 200 m y su sección transversal es de 4 mm², ¿cuál será su resistencia eléctrica a 100°C? Suponga que α=0.005/°C para este material.</div>
+      <div class="toggle-row">
+        <button class="toggle-btn" onclick="toggleAcc('exp13','res13',this)">💡 Ver Explicación</button>
+        <button class="toggle-btn" onclick="toggleAcc('res13','exp13',this)">⚙️ Ver Resolución paso a paso</button>
+      </div>
+      <div id="exp13" class="toggle-panel"><div class="toggle-inner">
+        <ul>
+          <li><b>Datos:</b> ρ=2×10⁻⁸ Ω·m, L=200 m, A=4 mm², α=0.005/°C, t final=100°C</li>
+          <li><b>Busco:</b> R final</li>
+          <li><b>Estrategia en 2 pasos:</b> (1) calcula R₀ a 20°C con R=ρL/A; (2) ajusta esa R₀ a la nueva temperatura con ΔR=αR₀Δt</li>
+          <li><b>¿Por qué domina el tema?</b> Es EXACTAMENTE el formato más probable de la prueba: usa las DOS fórmulas centrales de 27.6 y 27.7 en un mismo problema, en el orden en que normalmente se pide.</li>
+        </ul>
+      </div></div>
+      <div id="res13" class="toggle-panel"><div class="toggle-inner">
+        <div class="step"><span class="num">①</span>Convierte A: 4 mm² = 4×10⁻⁶ m²</div>
+        <div class="step"><span class="num">②</span>R₀ = ρL/A
+          <div class="calc">\(R_0 = \dfrac{(2\times10^{-8})(200)}{4\times10^{-6}} = 1.0\,\Omega\)</div>
+        </div>
+        <div class="step"><span class="num">③</span>Δt = 100−20 = 80°C</div>
+        <div class="step"><span class="num">④</span>ΔR = αR₀Δt = (0.005)(1.0)(80) = 0.4 Ω</div>
+        <div class="step"><span class="num">⑤</span>R = R₀ + ΔR = 1.0 + 0.4</div>
+        <div class="box box-green">✅ R = 1.4 Ω a 100°C</div>
+        <div class="box box-gray">🔄 Verificación: R₀=1.0 Ω es un número "redondo" — buena señal de que el paso 2 va bien encaminado antes de seguir.</div>
+        <div class="box box-red">⚠️ Error típico: usar la resistividad para calcular directo a 100°C (la resistividad ρ de la tabla está definida a 20°C — el efecto de la temperatura se maneja SIEMPRE con α, no metiendo t en R=ρL/A).</div>
+      </div></div>
+    </div>
+  </div>
+
+  <!-- DESAFIO -->
+  <h2 class="section-title">⭐ Problema desafiante</h2>
+  <div class="problem-card diff-4" id="p14">
+    <div class="p-head"><div class="ptitle">DESAFÍO #14 [⭐⭐⭐⭐] — Los 4 factores y la potencia</div><div class="pmeta">Libro #27.40 · Reflexión crítica</div></div>
+    <div class="p-body">
+      <div class="enunciado">📋 La potencia consumida en un alambre eléctrico (α=0.004/°C) es de 40 W a 20°C. Si todos los demás factores son constantes y la corriente se mantiene fija, ¿cuál será el consumo de potencia cuando (a) se duplique la longitud, (b) se duplique el diámetro, (c) se duplique la resistividad y (d) se duplique la temperatura absoluta?</div>
+      <div class="toggle-row">
+        <button class="toggle-btn" onclick="toggleAcc('exp14','res14',this)">💡 Ver Explicación</button>
+        <button class="toggle-btn" onclick="toggleAcc('res14','exp14',this)">⚙️ Ver Resolución paso a paso</button>
+      </div>
+      <div id="exp14" class="toggle-panel"><div class="toggle-inner">
+        <ul>
+          <li><b>Datos:</b> P₀=40 W a 20°C, α=0.004/°C, corriente I constante</li>
+          <li><b>Busco:</b> P nueva en 4 escenarios distintos</li>
+          <li><b>Concepto clave:</b> con I constante, \(P=I^2R\), así que P es DIRECTAMENTE proporcional a R — todo se reduce a saber cómo cambia R en cada caso.</li>
+        </ul>
+        <div class="box box-amber">🧠 ¿Por qué es desafiante? Combina los 4 factores de la resistencia (L, A, ρ, T) en una sola pregunta, y exige usar temperatura ABSOLUTA (Kelvin) en la parte (d), no Celsius.</div>
+        <div class="box box-gray">🔍 Perspectiva avanzada: en la parte (d), duplicar la temperatura absoluta de 293 K (20°C) da 586 K, es decir, 313°C — un Δt de +293°C, no de +20°C.</div>
+      </div></div>
+      <div id="res14" class="toggle-panel"><div class="toggle-inner">
+        <div class="step"><span class="num">(a)</span>Duplicar L → R duplica (R∝L) → P=I²R también duplica</div>
+        <div class="box box-green">✅ P = 80 W</div>
+        <div class="step"><span class="num">(b)</span>Duplicar D → A=πD²/4 se cuadruplica → R se divide entre 4 (R∝1/A) → P se divide entre 4</div>
+        <div class="box box-green">✅ P = 10 W</div>
+        <div class="step"><span class="num">(c)</span>Duplicar ρ → R duplica (R∝ρ) → P duplica</div>
+        <div class="box box-green">✅ P = 80 W</div>
+        <div class="step"><span class="num">(d)</span>T absoluta duplicada: T₀=20°C+273=293 K → T_nueva=586 K=313°C → Δt=293°C
+          <div class="calc">\(\Delta R = \alpha R_0 \Delta t = (0.004)(R_0)(293) = 1.172R_0\)</div>
+          <div class="calc">\(R_{nueva} = R_0 + 1.172R_0 = 2.172R_0 \Rightarrow P = 2.172 \times 40\,W\)</div>
+        </div>
+        <div class="box box-green">✅ P ≈ 86.9 W</div>
+        <div class="box box-red">⚠️ Error típico: usar Δt=293°C directamente sin antes confirmar que "duplicar la temperatura absoluta" NO es lo mismo que duplicar los grados Celsius.</div>
+      </div></div>
+    </div>
+  </div>
+
+  <!-- CHEATSHEET -->
+  <h2 class="section-title">📋 Cheatsheet final</h2>
+
+  <h3 class="sub-title">Fórmulas clave</h3>
+  <ul>
+    <li>\(R=\rho L/A\) → cuándo: conoces material, longitud y área, buscas R</li>
+    <li>\(\rho=RA/L\) → cuándo: conoces R, A, L, buscas el material</li>
+    <li>\(\Delta R=\alpha R_0 \Delta t\) → cuándo: cambia la temperatura</li>
+    <li>\(\alpha=\Delta R/(R_0\Delta t)\) → cuándo: conoces R a 2 temperaturas, buscas α</li>
+    <li>\(A=\pi D^2/4\) → cuándo: te dan diámetro en vez de área</li>
+  </ul>
+
+  <h3 class="sub-title">Tabla de decisión: "si el problema te da..."</h3>
+  <table class="cheat-table">
+    <tr><th>Si te dan:</th><th>Usa esta fórmula:</th></tr>
+    <tr><td>ρ, L, A → buscan R</td><td>\(R=\rho L/A\)</td></tr>
+    <tr><td>R, A, L → buscan ρ</td><td>\(\rho=RA/L\)</td></tr>
+    <tr><td>R₀, α, cambio de t → buscan R nueva</td><td>\(\Delta R=\alpha R_0 \Delta t\), luego \(R=R_0+\Delta R\)</td></tr>
+    <tr><td>R a 2 temperaturas → buscan α</td><td>\(\alpha=\Delta R/(R_0\Delta t)\)</td></tr>
+    <tr><td>Diámetro en vez de área</td><td>\(A=\pi D^2/4\) primero</td></tr>
+    <tr><td>V, P, y piden L o ρ</td><td>primero R=V²/P, luego R=ρL/A</td></tr>
+  </table>
+
+  <h3 class="sub-title">Conceptos en 1 línea</h3>
+  <ul>
+    <li><b>4 factores de R:</b> material, longitud, área, temperatura</li>
+    <li><b>Proporcionalidad:</b> R∝L (directa), R∝1/A (inversa)</li>
+    <li><b>α = huella térmica:</b> cuánto cambia R por cada grado, según el material</li>
+    <li><b>Signo de Δt:</b> calentar = positivo (R sube), enfriar = negativo (R baja)</li>
+  </ul>
+
+  <h3 class="sub-title">Top 3 errores a evitar</h3>
+  <ol>
+    <li>No convertir unidades a SI (mm, in, ft) → siempre convierte primero</li>
+    <li>Usar R final en vez de R₀ en las fórmulas de temperatura → R₀ es SIEMPRE la de 20°C</li>
+    <li>Meter el diámetro directo en R=ρL/A sin calcular A=πD²/4 → un paso extra obligatorio</li>
+  </ol>
+
+  <h3 class="sub-title">Tabla rápida: problemas + respuestas</h3>
+  <table class="cheat-table">
+    <tr><th>#</th><th>Enunciado ultra-compacto</th><th>Respuesta</th></tr>
+    <tr><td>1</td><td>Cu, L=3m, A=4mm² → R</td><td>0.0134 Ω</td></tr>
+    <tr><td>2</td><td>R₀=4Ω, α=0.0065, 20→80°C → R</td><td>5.56 Ω</td></tr>
+    <tr><td>3</td><td>W, L=40m, D=0.8mm → R</td><td>4.37 Ω</td></tr>
+    <tr><td>4</td><td>D=3mm, L=150m, R=3Ω → ρ</td><td>1.41×10⁻⁷ Ω·m</td></tr>
+    <tr><td>5</td><td>100Ω→116Ω, 20→60°C → α</td><td>4.00×10⁻³/°C</td></tr>
+    <tr><td>6</td><td>Ni, L=40m, R=5Ω → D</td><td>3.19 mm</td></tr>
+    <tr><td>7</td><td>V=115V, A=1.2mm², P=800W → L</td><td>19.84 m</td></tr>
+    <tr><td>8</td><td>Fe(6Ω,0.0065) = Cu(5.4Ω,0.0043) → t</td><td>−18.0°C</td></tr>
+    <tr><td>9</td><td>Fe, L=200ft, D=0.002in → R</td><td>2857 Ω</td></tr>
+    <tr><td>10</td><td>+20% en R, α=0.0043 → t</td><td>66.5°C</td></tr>
+    <tr><td>11</td><td>Cu/Ni, D=1.2mm, R=20Ω → L</td><td>1270 m / 22.6 m</td></tr>
+    <tr><td>12</td><td>Cu, 8Ω a 20°C → R a 90°C y −30°C</td><td>10.41 Ω / 6.28 Ω</td></tr>
+    <tr><td>13</td><td>ρ=2×10⁻⁸, L=200m, A=4mm², α=0.005 → R a 100°C</td><td>1.4 Ω</td></tr>
+    <tr><td>14</td><td>P=40W: (a)2L (b)2D (c)2ρ (d)2T_abs</td><td>80W / 10W / 80W / 86.9W</td></tr>
+  </table>
+
+  <footer>Guía generada según Master Prompt Física v2 · Sistema de toggles interactivos · Diagramas SVG técnicos</footer>
+</div>
+
+<script>
+function toggleAcc(targetId, otherId, btn) {
+  var target = document.getElementById(targetId);
+  var other = document.getElementById(otherId);
+  var isOpen = target.classList.contains('open');
+  other.classList.remove('open');
+  var row = btn.parentElement;
+  row.querySelectorAll('.toggle-btn').forEach(function(b){ b.classList.remove('active'); });
+  if (isOpen) {
+    target.classList.remove('open');
+  } else {
+    target.classList.add('open');
+    btn.classList.add('active');
+  }
+}
+</script>
+
+</body>
+</html>
